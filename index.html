@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05371f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lễ đính hôn Đông Nhi &amp; Thiên Phúc · 02.01.2027</title>
+  <link rel="stylesheet" href="thiep.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <g id="hy" fill="none" stroke="currentColor" stroke-width="3">
+        <path d="M5 8h22M16 3v10M6 13h20M8 18h16v6H8zM11 24l2 6m8-6-2 6M4 30h24M8 36h16v7H8z"/>
+      </g>
+      <symbol id="song-hy" viewBox="0 0 56 47">
+        <use href="#hy"/><use href="#hy" x="24"/>
+      </symbol>
+      <symbol id="canh-la" viewBox="0 0 74 26" fill="currentColor">
+        <path d="M4 10Q34 20 72 12" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M15 13Q4 13 1 6Q12 6 15 13M25 15Q15 10 16 3Q24 5 25 15M39 16Q28 11 29 2Q37 6 39 16M53 15Q42 13 43 4Q51 6 53 15M21 14Q14 21 6 18Q11 13 21 14M34 16Q27 25 18 22Q24 16 34 16M49 15Q43 24 33 24Q37 17 49 15M64 14Q60 22 49 22Q54 15 64 14"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <article id="invitation" inert aria-labelledby="invite">
+      <picture aria-hidden="true">
+        <source media="(max-aspect-ratio: 1/1)" srcset="trau-cau-doc.webp">
+        <img src="trau-cau.webp" alt="" fetchpriority="low">
+      </picture>
+      <div class="letter">
+        <button id="close" aria-label="Đóng thiệp">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+        </button>
+        <svg class="seal" aria-hidden="true"><use href="#song-hy"/></svg>
+        <h2 id="invite">Trân trọng kính mời</h2>
+        <p>Quý khách đến dự lễ đính hôn của</p>
+        <p class="names">Nguyễn Trần Đông Nhi <span>&amp;</span> Trịnh Văn Thiên Phúc</p>
+        <time datetime="2027-01-02">Thứ Bảy, ngày 02 tháng 01 năm 2027</time>
+        <p class="location">Tại tư gia nhà gái</p>
+        <p class="note" id="address">Giờ và địa chỉ sẽ báo sau.</p>
+        <button disabled aria-describedby="address">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Chỉ đường
+        </button>
+        <p class="thanks">Rất mong được đón tiếp Quý khách<br>trong ngày vui của hai gia đình.</p>
+      </div>
+    </article>
+    <div class="gate" aria-hidden="true"><div></div><div></div></div>
+    <div class="cover">
+      <svg class="seal" aria-hidden="true"><use href="#song-hy"/></svg>
+      <p class="occasion">Lễ đính hôn</p>
+      <h1>Đông Nhi
+        <span class="and">
+          <svg aria-hidden="true"><use href="#canh-la"/></svg>
+          &amp;
+          <svg aria-hidden="true"><use href="#canh-la"/></svg>
+        </span>
+        Thiên Phúc
+      </h1>
+      <time datetime="2027-01-02">02 <b>·</b> 01 <b>·</b> 2027</time>
+      <button id="open" type="button" aria-controls="invitation">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7M3 18l6-7m12 7-6-7"/></svg>
+        Mở thiệp
+      </button>
+    </div>
+  </main>
+  <script src="mo-thiep.js"></script>
+</body>
+</html>
