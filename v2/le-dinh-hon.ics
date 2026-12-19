@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dong Nhi Thien Phuc//Engagement//VI
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:le-dinh-hon-20270102@thienphuc132003.github.io
+DTSTAMP:20261219T185349Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Lễ đính hôn Đông Nhi & Thiên Phúc
+LOCATION:Tư gia nhà gái
+DESCRIPTION:Giờ và địa chỉ sẽ được thông báo sau.
+URL:https://thienphuc132003.github.io/CUOI/v2/
+END:VEVENT
+END:VCALENDAR
