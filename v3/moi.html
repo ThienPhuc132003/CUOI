@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Tạo lời mời · Đông Nhi &amp; Thiên Phúc</title>
+  <link rel="icon" href="../v2/lotus.webp">
+  <link rel="stylesheet" href="../v2/thiep.css">
+  <style>
+    body{display:grid;place-items:center;min-height:100svh;background:#053323 url(../v2/night.webp) center/cover;padding:1rem}
+    .sheet{padding:3rem 1.6rem 2.4rem}
+    input{display:block;width:100%;margin:.65rem 0 1rem;background:#fffdf3;color:var(--ink);font:inherit;padding:.8rem;text-align:center;border:1px solid #a88840;border-radius:.4rem}
+    small,output{display:block;margin:1.2rem auto;font-size:.875rem}
+    #url{font-size:.88rem;color:#53634d}
+    output{min-height:1.5em}
+    a.button{color:var(--green);background:transparent}
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <h2>Lời mời riêng</h2>
+    <label for="guest">Trân trọng kính mời</label>
+    <input id="guest" maxlength="48" placeholder="Ví dụ, cô Lan và gia đình" autocomplete="off">
+    <label for="url">Liên kết thiệp</label>
+    <input id="url" readonly>
+    <div class="actions">
+      <a id="preview" class="button" target="_blank" rel="noopener">Xem thiệp</a>
+      <button class="button" id="copy">Sao chép</button>
+    </div>
+    <output aria-live="polite"></output>
+    <small>Tên khách nằm trong liên kết. Ai nhận được liên kết này cũng có thể xem tên.</small>
+  </main>
+  <script>
+    const nameField = document.querySelector('#guest');
+    const address = document.querySelector('#url');
+    const message = document.querySelector('output');
+    function update() {
+      const guest = nameField.value.trim();
+      const link = new URL('./', location.href);
+      if (guest) link.hash = 'moi=' + encodeURIComponent(guest);
+      address.value = document.querySelector('#preview').href = link.href;
+      message.textContent = '';
+    }
+    update();
+    nameField.oninput = update;
+    document.querySelector('#copy').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(address.value);
+        message.textContent = 'Đã sao chép liên kết thiệp.';
+      } catch {
+        address.select();
+        message.textContent = 'Bạn có thể sao chép liên kết đã chọn.';
+      }
+    };
+  </script>
+</body>
+</html>
