@@ -10,14 +10,6 @@ const days=Math.ceil((Date.parse('2027-01-02T00:00:00+07:00')-Date.now())/864000
 $('#clock').textContent=days>0 ? 'Còn '+days+' ngày đến lễ đính hôn' :
   days===0 ? 'Hôm nay là ngày vui của chúng mình!' : 'Cảm ơn bạn đã cùng chúng mình đón ngày vui.';
 
-for(const link of document.querySelectorAll('a[href^="#"]')){
-  link.onclick=e=>{
-    e.preventDefault();
-    const section=$(link.hash);
-    section.focus({preventScroll:true});
-    section.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
-  };
-}
 const music=$('#music'), sound=$('#sound');
 music.volume=.42;
 sound.onclick=async()=>{
@@ -35,72 +27,165 @@ for(const event of ['play','pause','error']){
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
-for(const link of document.querySelectorAll('nav a')){
-  ScrollTrigger.create({trigger:link.hash,start:'top center',end:'bottom center',onToggle:self=>{
-    if(self.isActive) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  }});
+const panels=[...document.querySelectorAll('.screen section')];
+const links=[...document.querySelectorAll('nav a')];
+let stops, pendingFocus, drawBands, fly;
+for(const event of ['wheel','touchstart','keydown']){
+  window.addEventListener(event,()=>pendingFocus=null,{passive:true});
 }
-ScrollTrigger.create({trigger:'#anh',start:'top 8%',end:'bottom 8%',toggleClass:{targets:'body',className:'paper'}});
-ScrollTrigger.create({trigger:'#le',start:'top 15%',end:'bottom top',toggleClass:{targets:'body',className:'end'}});
+function mark(index){
+  links.forEach((a,i)=>{
+    if(i===index) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+  document.body.classList.toggle('end',index===panels.length-1);
+}
 
-gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
-  gsap.from('.cover > *',{y:16,opacity:0,duration:1,stagger:.11,ease:'power2.out'});
-  gsap.to('.near',{rotation:2.3,duration:3.4,yoyo:true,repeat:-1,ease:'sine.inOut',startAt:{rotation:-2.3}});
-  gsap.to('.far',{rotation:-3,duration:2.8,yoyo:true,repeat:-1,ease:'sine.inOut',startAt:{rotation:3}});
-  gsap.to('.tassel',{rotation:5,duration:1.85,yoyo:true,repeat:-1,ease:'sine.inOut',startAt:{rotation:-5}});
-  function scene(trigger,start='top bottom',end='bottom top'){
-    return gsap.timeline({defaults:{ease:'none',duration:1},scrollTrigger:{trigger,start,end,scrub:.45}});
-  }
-  scene('#bia','top top')
-    .to('.garden',{scale:1.3,yPercent:9},0)
-    .to('.far',{yPercent:44,xPercent:20,scale:1.3},0)
-    .to('.near',{yPercent:-50,xPercent:-15,scale:1.52},0)
-    .to('.radiance',{scale:1.85,opacity:0},0)
-    .to('.canopy',{yPercent:-85,rotation:12},0)
-    .to('.bloom',{yPercent:-115,scale:1.43},0)
-    .to('.scroll',{autoAlpha:0,duration:.14},0)
-    .to('.cover',{yPercent:-28,opacity:0,duration:.65},.14);
-  scene('#anh')
-    .fromTo('figure',{rotation:-13,rotationY:17,yPercent:22},{rotation:3,rotationY:-6,yPercent:-12},0)
-    .fromTo('.sprig',{yPercent:-24},{yPercent:22,rotation:12},0)
-    .from('.black',{xPercent:-110,rotation:-30,duration:.29,ease:'power2.out'},.06)
-    .from('.amber',{xPercent:105,rotation:12,duration:.29,ease:'power2.out'},.11)
-    .fromTo('.reflection',{xPercent:-90},{xPercent:85,duration:.54},.24)
-    .from('.thread path',{strokeDasharray:1,strokeDashoffset:1,duration:.8},0)
-    .from('.memory > *',{opacity:0,y:38,stagger:.05,duration:.24},.07);
-  scene('#hen')
-    .fromTo('.gate',{scale:1},{scale:1.38},0)
-    .fromTo('.rays',{rotation:-14},{rotation:18},0)
-    .from('.vow > :not(.rings)',{opacity:0,y:36,stagger:.035,duration:.2},.11)
-    .to('.arch',{scale:1.4,yPercent:-36},0)
-    .to('.glow',{opacity:.3},0);
-  scene('#le','top bottom','top top')
-    .from('.invite',{opacity:.2,y:56},0)
-    .from('.lotus',{yPercent:80,rotation:-18},0);
+for(const a of document.querySelectorAll('a[href^="#"]')){
+  a.onclick=e=>{
+    e.preventDefault();
+    const target=$(a.hash);
+    if(!stops){
+      target.focus({preventScroll:true});
+      target.scrollIntoView({behavior:'instant'});
+      return;
+    }
+    pendingFocus=target;
+    window.scrollTo({top:stops[target.id],behavior:'smooth'});
+  };
+}
+
+const media=gsap.matchMedia();
+media.add('(prefers-reduced-motion: reduce)',()=>{
+  panels.forEach((panel,i)=>{
+    ScrollTrigger.create({trigger:panel,start:'top center',end:'bottom center',onToggle:s=>{if(s.isActive) mark(i);}});
+  });
 });
 
-let drawBands, fly, progress=0, approach=.55;
-const onView=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-    if(entry.target.id==='hen'){
-      if(entry.isIntersecting&&!drawBands) drawBands=bands($('.rings canvas'));
-      drawBands?.(progress);
-    }else{
-      if(entry.isIntersecting&&!fly) fly=mount($('.legends'),reduced,approach,true);
-      fly?.(approach,entry.isIntersecting);
+media.add('(prefers-reduced-motion: no-preference)',()=>{
+  document.body.classList.add('film');
+  const screen=$('.screen');
+  const swing=gsap.timeline({repeat:-1,yoyo:true,defaults:{ease:'sine.inOut'}})
+    .fromTo('.near',{rotation:-2.4},{rotation:2.4,duration:3.2},0)
+    .fromTo('.far',{rotation:3},{rotation:-3,duration:3.2},0)
+    .fromTo('.tassel',{rotation:-6},{rotation:6,duration:1.6,repeat:1,yoyo:true},0);
+  gsap.from('.cover > *',{y:16,opacity:0,duration:.95,stagger:.1,ease:'power2.out'});
+
+  // One unit of film time is one viewport of native scroll. Short screens
+  // get extra travel to read each scene before the next dissolve begins.
+  const unit=Math.max(520,innerHeight);
+  const portrait=matchMedia('(max-aspect-ratio:1/1),(max-width:720px)').matches;
+  const extra=panels.map(p=>Math.max(0,p.offsetHeight-innerHeight)/unit);
+  const coffee=1.32+extra[0], gate=coffee+1.55+extra[1];
+  const lake=gate+1.52+extra[2], end=lake+1.45+extra[3];
+  const times=[0,coffee,gate,lake,end];
+  stops=Object.fromEntries(panels.map((panel,i)=>[panel.id,times[i]*unit]));
+  document.querySelector('main').style.setProperty('--travel',end*unit+'px');
+  const state={ring:0,approach:.55};
+  let active=-1, lastRing=-1;
+  function sync(){
+    const t=film.time();
+    let index=0;
+    while(index<times.length-1 && t>times[index+1]-.48) index++;
+    if(index!==active){
+      mark(index);
+      panels.forEach((panel,i)=>panel.inert=i!==index);
+      swing.paused(index!==0);
+      active=index;
     }
+    if(pendingFocus && !pendingFocus.inert && Math.abs(t*unit-stops[pendingFocus.id])<4){
+      pendingFocus.focus({preventScroll:true});
+      pendingFocus=null;
+    }
+    if(t>=gate-1.2 && t<=lake && state.ring!==lastRing){
+      if(!drawBands) drawBands=bands($('.rings canvas'));
+      drawBands?.(state.ring);
+      lastRing=state.ring;
+    }
+    if(t>end-1.25 && !fly) fly=mount($('.legends'),reduced,state.approach,false);
+    fly?.(state.approach,t>end-.95);
   }
-},{rootMargin:'100px'});
-onView.observe($('#hen'));
-onView.observe($('#le'));
-ScrollTrigger.create({trigger:'#le',start:'top bottom',end:'top 12%',onUpdate:self=>{
-  approach=.55*(1-self.progress);
-  fly?.(approach);
-}});
-ScrollTrigger.create({trigger:'#hen',start:'top 80%',end:'bottom bottom',onUpdate:self=>{
-  progress=self.progress;
-  drawBands?.(progress);
-}});
+
+  const film=gsap.timeline({paused:true,defaults:{ease:'none'}});
+  for(let i=0;i<panels.length-1;i++){
+    const start=times[i], next=times[i+1];
+    if(extra[i]) film.to(panels[i],{y:-extra[i]*unit,duration:extra[i]},start);
+    const fade=panels[i+1].id==='hen' ? .23 : .63;
+    film.fromTo(panels[i+1],{autoAlpha:0},{autoAlpha:1,duration:fade,ease:'sine.inOut'},next-.87)
+        .set(panels[i],{visibility:'hidden'},next-.22);
+  }
+
+  // Follow the lantern into a pool of warm light, then pull back from the cups.
+  const out=coffee-1.32;
+  film.to('.scroll',{autoAlpha:0,duration:.16},0)
+    .to('.garden',{scale:1.38,xPercent:-7,duration:1.15},out)
+    .to('.far',{yPercent:58,xPercent:42,scale:1.36,duration:1.1},out)
+    .to('.near',{scale:2.12,yPercent:-94,xPercent:-33,duration:1.13,ease:'power1.in'},out)
+    .to('.cover',{yPercent:-26,opacity:0,duration:.46},out+.08)
+    .to('.canopy',{yPercent:-95,rotation:12,duration:.82},out)
+    .to('.bloom',{yPercent:-190,xPercent:-66,scale:2.2,duration:1.09},out)
+    .to('.radiance',{scale:2.3,duration:1},out)
+    .to('.flare',{opacity:.7,duration:.33,repeat:1,yoyo:true,ease:'sine.inOut'},coffee-.91)
+    .from('figure',{scale:1.6,rotation:7,xPercent:8,duration:.89,ease:'power1.out'},coffee-.92)
+    .from('.black',{xPercent:-98,rotation:-32,duration:.55,ease:'power2.out'},coffee-.65)
+    .from('.amber',{xPercent:104,rotation:16,duration:.54,ease:'power2.out'},coffee-.53)
+    .fromTo('.reflection',{xPercent:-80},{xPercent:90,duration:1.08},coffee-.56)
+    .from('.memory > *',{opacity:0,y:35,duration:.3,stagger:.075},coffee-.49);
+
+  // A close branch crosses the lens as the gate comes into focus.
+  film.to('.memory',{opacity:0,y:-76,duration:.49},gate-1.18)
+    .fromTo('#hen',{maskPosition:'0% 0%'},{maskPosition:'100% 0%',duration:.61,ease:'sine.inOut'},gate-.87)
+    .to('figure',{scale:1.23,rotation:-6,yPercent:-9,duration:1.11},gate-1.31)
+    .fromTo('.sprig',{rotation:9,xPercent:32},{rotation:-23,xPercent:-128,yPercent:72,scale:3.1,duration:1.16},gate-1.38)
+    .from('.gate',{scale:1.18,xPercent:-7,duration:.83},gate-.86)
+    .fromTo('.rays',{rotation:-22},{rotation:12,duration:1.63},gate-.83)
+    .from('.arch',{rotation:-15,scale:1.85,yPercent:-35,duration:1},gate-.91)
+    .from('.vow',{opacity:0,y:70,duration:.45},gate-.55)
+    .to(state,{ring:1,duration:.93,ease:'power1.inOut'},gate-.72);
+
+  // Push through the left arch and out onto the lake.
+  film.to('.vow',{opacity:0,y:-48,duration:.39},lake-1.21)
+    .to('.gate',{scale:portrait?1.85:2.85,xPercent:portrait?-5:18,duration:.99,ease:'power1.in'},lake-1.29)
+    .to('.arch',{xPercent:80,yPercent:-130,duration:.76},lake-1.31)
+    .to('.flare',{opacity:.43,duration:.34,repeat:1,yoyo:true,ease:'sine.inOut'},lake-.92)
+    .fromTo('.lake',{scale:1.05},{scale:1.27,xPercent:4,duration:end-lake+.66},lake-.91)
+    .fromTo('.skiff',{xPercent:-86,yPercent:-81,scale:.68},{xPercent:-12,scale:1.16,duration:end-lake+.65},lake-.9)
+    .fromTo('.shore',{xPercent:62,yPercent:30},{xPercent:-18,yPercent:-24,scale:1.4,duration:end-lake+.55},lake-.81)
+    .from('.together',{opacity:0,y:55,duration:.45},lake-.5)
+    .to('.together',{opacity:0,y:-55,duration:.4},end-1.18)
+    .to('.evening',{backgroundColor:'#032720c9',duration:.62},end-1.07)
+    .to(state,{approach:0,duration:.8,ease:'power2.out'},end-.83)
+    .from('.lotus',{yPercent:85,rotation:-18,duration:.88},end-.88)
+    .from('.invite',{opacity:0,y:65,duration:.57},end-.57);
+  if(portrait){
+    film.from('.album',{scale:1.7,duration:.58},coffee-.95)
+      .to('.album',{scale:1.55,duration:.7},gate-1.12)
+      .from('.scene',{scale:1.65,duration:.6},gate-.84)
+      .to('.scene',{scale:1.79,duration:.63},lake-1.18);
+  }
+  film.eventCallback('onUpdate',sync);
+  ScrollTrigger.create({start:0,end:()=>end*unit,animation:film,scrub:.24});
+  sync();
+  return ()=>{
+    stops=pendingFocus=null;
+    panels.forEach(panel=>panel.inert=false);
+    fly?.(0,false);
+    document.body.classList.remove('film','end');
+    screen.parentNode.style.removeProperty('--travel');
+  };
+});
+
 if(!reduced.matches) petals($('#petals'),reduced);
+let width=innerWidth, height=innerHeight, resizeTimer;
+window.addEventListener('resize',()=>{
+  if(!stops || (width===innerWidth && Math.abs(height-innerHeight)<160)) return;
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    const chapter=panels.find(p=>!p.inert);
+    width=innerWidth;
+    height=innerHeight;
+    gsap.matchMediaRefresh();
+    if(stops&&chapter) window.scrollTo(0,stops[chapter.id]);
+  },180);
+});
 document.fonts.ready.then(()=>ScrollTrigger.refresh());

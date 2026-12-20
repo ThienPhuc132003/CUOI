@@ -10,8 +10,8 @@
   <link rel="icon" href="../v2/lotus.webp">
   <link rel="preload" as="font" href="../great.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="lantern.webp">
-  <link rel="stylesheet" href="story.css">
-  <script type="module" src="story.js"></script>
+  <link rel="stylesheet" href="story.css?v=film1">
+  <script type="module" src="story.js?v=film1"></script>
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true">
@@ -40,10 +40,12 @@
     <a href="#bia" aria-label="Trang bìa" aria-current="location"></a>
     <a href="#anh" aria-label="Hai tách cà phê"></a>
     <a href="#hen" aria-label="Lời hẹn"></a>
+    <a href="#ho" aria-label="Chung một thuyền"></a>
     <a href="#le" aria-label="Lễ đính hôn"></a>
   </nav>
   <audio id="music" preload="none" loop src="../v2/hen-uoc.mp3"></audio>
   <main>
+    <div class="screen">
     <section id="bia" tabindex="-1" aria-labelledby="names">
       <div class="courtyard">
       <img class="garden" alt="" src="garden.webp" fetchpriority="high">
@@ -66,31 +68,30 @@
       </div>
     </section>
     <section id="anh" tabindex="-1" aria-labelledby="moment">
-      <svg class="thread" viewBox="0 0 1200 850" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M240 -5C-83 272 345 693 593 421C675 329 540 305 600 410C480 241 508 553 696 679S1068 662 902 859"/></svg>
+
       <div class="album">
         <figure>
           <div class="table" role="img" aria-label="Hai cặp kính bên hai tách cà phê">
-            <img src="table.webp" loading="lazy" width="1254" height="1254" alt="">
+            <img src="table.webp" width="1254" height="1254" alt="">
             <div class="steam"></div>
             <div class="frame black"></div>
             <div class="frame amber"></div>
             <div class="reflection"></div>
           </div>
-          <figcaption>Hai đứa mình</figcaption>
         </figure>
       </div>
       <div class="memory">
         <p class="kicker">Chuyện chúng mình</p>
         <h2 id="moment">Một góc bàn,<br><em>hai tách cà phê</em></h2>
-        <p>Một cặp kính đen, một cặp kính màu hổ phách. Đặt cạnh nhau trên bàn, nhìn là biết ngay của hai đứa mình.</p>
-        <p>Thích nhất là những lúc chẳng cần vội đi đâu, cứ ngồi thêm một chút với nhau.</p>
+        <p>Một cặp kính đen, một cặp kính màu hổ phách. Nhìn là biết ngay của hai đứa mình.</p>
+        <p>Cà phê đã cạn, vẫn muốn ngồi thêm một chút với nhau.</p>
       </div>
       <img src="branch.webp" class="sprig" alt="">
     </section>
     <section id="hen" tabindex="-1" aria-labelledby="promise">
       <div class="path">
         <div class="scene">
-          <img class="gate" loading="lazy" src="gate.webp" alt="">
+          <img class="gate" src="gate.webp" alt="">
           <div class="rays"></div>
           <img class="arch" src="branch.webp" alt="">
           <div class="glow"></div>
@@ -100,8 +101,21 @@
           <p class="kicker">Lời hẹn</p>
           <h2 id="promise">Chung một đời</h2>
           <p>Từ nay, mỗi sớm mai thức dậy,<br>mình pha cà phê cho hai người nhé.</p>
-          <a href="#le" class="next">Đến ngày chung đôi <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#ho" class="next">Cùng lên thuyền <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
+      </div>
+    </section>
+    <section id="ho" tabindex="-1" aria-labelledby="lake-title">
+      <img src="lake.webp" class="lake" alt="">
+      <div class="skiff" aria-hidden="true">
+        <div class="boat"><img src="boat.webp" alt=""><div class="mirror"></div></div>
+      </div>
+      <img class="shore" src="../v2/lotus.webp" alt="">
+      <div class="evening"></div>
+      <div class="together">
+        <h2 id="lake-title">Chung một thuyền</h2>
+        <p>Từ hai đứa mình, thành một gia đình.</p>
+        <a href="#le" class="next">Mở lời mời <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
     <section id="le" tabindex="-1" aria-labelledby="invitation">
@@ -128,6 +142,8 @@
       </div>
       <a class="top" href="#bia">Về đầu thiệp <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
+    <div class="flare" aria-hidden="true"></div>
+    </div>
   </main>
   <canvas id="petals" aria-hidden="true"></canvas>
 </body>
