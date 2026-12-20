@@ -8,6 +8,8 @@
   <title>Đông Nhi &amp; Thiên Phúc · Lễ đính hôn 02.01.2027</title>
   <meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng Đông Nhi và Thiên Phúc vào thứ Bảy, ngày 02 tháng 01 năm 2027.">
   <link rel="icon" href="lotus.webp">
+  <link rel="preload" as="font" href="../great.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="night.webp">
   <link rel="stylesheet" href="thiep.css">
   <script type="module" src="thiep.js"></script>
 </head>
@@ -29,12 +31,13 @@
   </svg>
   <header>
     <a href="#le" class="shortcut"><svg aria-hidden="true"><use href="#cal"/></svg>Thông tin lễ</a>
-    <button id="sound" aria-label="Bật nhạc" aria-pressed="false">
+    <button id="sound" aria-label="Nhạc nền" title="Bật nhạc" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 10l11-3" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="6" cy="18" rx="4" ry="3" fill="currentColor"/><ellipse cx="17" cy="15" rx="4" ry="3" fill="currentColor"/></svg>
     </button>
   </header>
+  <output id="audio-note" role="status"></output>
   <main>
-    <div class="opening" id="bia">
+    <div class="opening" id="bia" tabindex="-1">
       <section class="stage">
         <div class="backdrop" aria-hidden="true"><div></div><div></div></div>
         <div class="halo" aria-hidden="true"></div>
@@ -43,7 +46,7 @@
         <div class="dust" aria-hidden="true"></div>
         <picture class="still" aria-hidden="true">
           <source media="(max-aspect-ratio:1/1)" srcset="gilded-m.webp">
-          <img src="gilded.webp" alt="">
+          <img fetchpriority="high" src="gilded.webp" alt="">
         </picture>
         <canvas aria-hidden="true"></canvas>
         <div class="rim" aria-hidden="true"></div>
@@ -59,33 +62,33 @@
         </div>
         <a class="scroll" href="#duyen" aria-label="Cuộn xuống để đọc thiệp"><svg viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 6 12 9 12-9M6 14l12 9 12-9"/></svg></a>
       </section>
-    <section class="vow silk" id="duyen" aria-labelledby="title-vow" tabindex="-1">
-      <picture class="silk-art"><source media="(max-aspect-ratio:1/1)" srcset="../trau-cau-doc.webp"><img alt="Tranh đôi áo dài bên hoa sen" src="../trau-cau.webp"></picture>
-      <img class="branch" src="mai.webp" alt="">
-      <div class="petals" aria-hidden="true"></div>
-      <div class="verse">
-        <svg class="seal" aria-hidden="true"><use href="#double"/></svg>
-        <p class="label">Trân trọng kính mời</p>
-        <p class="guest" data-guest>Quý khách</p>
-        <p>đến chung vui trong lễ đính hôn của</p>
-        <h2 id="title-vow">Nguyễn Trần Đông Nhi <span>&amp;</span>Trịnh Văn Thiên Phúc</h2>
-        <svg class="motif" aria-hidden="true"><use href="#diem"/></svg>
-        <p class="wish">Một lời hẹn, hai gia đình.<br>Một ngày để cùng nhau ghi nhớ.</p>
-      </div>
-      <img class="flower" src="lotus.webp" alt="">
-    </section>
+      <section class="vow silk" id="duyen" aria-labelledby="title-vow" tabindex="-1">
+        <picture class="silk-art"><source media="(max-aspect-ratio:1/1)" srcset="../trau-cau-doc.webp"><img alt="Tranh đôi áo dài bên hoa sen" src="../trau-cau.webp"></picture>
+        <img class="branch" src="mai.webp" decoding="async" alt="">
+        <div class="petals" aria-hidden="true"></div>
+        <div class="verse">
+          <svg class="seal" aria-hidden="true"><use href="#double"/></svg>
+          <p class="label">Trân trọng kính mời</p>
+          <p class="guest" data-guest>Quý khách</p>
+          <p>đến chung vui trong lễ đính hôn của</p>
+          <h2 id="title-vow">Nguyễn Trần Đông Nhi <span>&amp;</span>Trịnh Văn Thiên Phúc</h2>
+          <svg class="motif" aria-hidden="true"><use href="#diem"/></svg>
+          <p class="wish">Rất mong được đón tiếp Quý khách<br>trong ngày vui của hai gia đình.</p>
+        </div>
+        <img class="flower" src="lotus.webp" decoding="async" alt="">
+      </section>
     </div>
     <section class="gallery" aria-labelledby="album">
-      <img class="branch" src="mai.webp" alt="">
+      <img class="branch" src="mai.webp" decoding="async" alt="">
       <svg class="motif" aria-hidden="true"><use href="#diem"/></svg>
       <h2 id="album">Trầu cau nên duyên</h2>
       <div class="paintings">
-        <figure><div role="img" aria-label="Đôi áo dài bước bên đầm sen"></div><figcaption>Sánh bước</figcaption></figure>
-        <figure><div role="img" aria-label="Nhẫn đính hôn bên trầu cau và hoa trắng"></div><figcaption>Trao lời hẹn</figcaption></figure>
-        <figure><div role="img" aria-label="Đôi trẻ ngồi chung thuyền trong chiều vàng"></div><figcaption>Chung một thuyền</figcaption></figure>
+        <figure><div role="img" aria-label="Đôi áo dài bước bên đầm sen"><span></span></div><figcaption>Sánh bước</figcaption></figure>
+        <figure><div role="img" aria-label="Nhẫn đính hôn bên trầu cau và hoa trắng"><span></span></div><figcaption>Trao lời hẹn</figcaption></figure>
+        <figure><div role="img" aria-label="Đôi trẻ ngồi chung thuyền trong chiều vàng"><span></span></div><figcaption>Chung một thuyền</figcaption></figure>
       </div>
     </section>
-    <section id="le" class="ceremony" aria-label="Thông tin lễ đính hôn">
+    <section id="le" tabindex="-1" class="ceremony" aria-label="Thông tin lễ đính hôn">
       <div class="mist" aria-hidden="true"></div>
       <div class="hills" aria-hidden="true"></div>
       <div class="sheet">
@@ -93,21 +96,20 @@
         <h2>Lễ đính hôn</h2>
         <p class="label">Thứ Bảy</p>
         <time datetime="2027-01-02">02 <i>·</i> 01 <i>·</i> 2027</time>
-        <div id="clock" aria-label="Đếm ngược đến ngày đính hôn">
+        <div id="clock" role="timer" aria-label="Đếm ngược đến ngày đính hôn">
           <span><b>00</b>ngày</span><span><b>00</b>giờ</span><span><b>00</b>phút</span><span><b>00</b>giây</span>
         </div>
         <svg class="motif" aria-hidden="true"><use href="#diem"/></svg>
         <p class="home">Tư gia nhà gái</p>
         <p class="small">Gia đình sẽ thông báo giờ đón khách<br>và địa chỉ cụ thể sau.</p>
         <div class="actions">
-          <a class="button" href="le-dinh-hon.ics" download><svg aria-hidden="true"><use href="#cal"/></svg>Lưu lịch</a>
-          <button class="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Chỉ đường</button>
+          <a class="button" href="le-dinh-hon.ics" download><svg aria-hidden="true"><use href="#cal"/></svg>Lưu ngày vào lịch</a>
         </div>
       </div>
-      <img class="flower" src="lotus.webp" alt="">
+      <img class="flower" src="lotus.webp" decoding="async" alt="">
     </section>
     <footer>
-      <div class="end-crest"><span></span><svg class="seal" aria-hidden="true"><use href="#double"/></svg><span></span></div>
+      <div class="end-crest"><span><img src="gilded.webp" loading="lazy" alt=""></span><svg class="seal" aria-hidden="true"><use href="#double"/></svg><span><img src="gilded.webp" loading="lazy" alt=""></span></div>
       <h2>Hẹn gặp <span data-guest>Quý khách</span></h2>
       <p>Cảm ơn vì đã cùng chúng mình<br>đón ngày vui của hai gia đình.</p>
       <p class="sign">Đông Nhi &amp; Thiên Phúc</p>

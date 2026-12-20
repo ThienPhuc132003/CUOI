@@ -19,8 +19,8 @@ function sculpture(parent, motion, draw) {
       const radius=typeof width==='function'?width(u):width;
       for(let k=0;k<sides;k++){
         const a=2*PI*k/sides;
-        const q=p.clone().addScaledVector(right,radius*cos(a)).addScaledVector(front,depth*radius*sin(a));
-        xyz.push(q.x,q.y,q.z);
+        const rx=radius*cos(a),rz=depth*radius*sin(a);
+        xyz.push(p.x+right.x*rx+front.x*rz,p.y+right.y*rx+front.y*rz,p.z+front.z*rz);
         colors.push(tint.r,tint.g,tint.b);
         if(i){
           const here=start+i*sides+k,next=start+i*sides+(k+1)%sides;
@@ -58,8 +58,9 @@ function sculpture(parent, motion, draw) {
           p.z+=.32*f*cos(t*1.35+p.y*1.7);
         }else if(mode==2.){
           float f=smoothstep(-.6,3.6,-p.y);
-          p.x+=.32*f*sin(t*1.65+p.y*1.5);
-          p.z+=.28*f*cos(t*1.4+p.y*2.);
+          float phase=t*1.36+p.y*1.62+p.x*.58;
+          p.x+=.22*f*sin(phase);
+          p.z+=.33*f*cos(phase+.8);
         }
         N=normalMatrix*normal;
         C=color;
@@ -75,7 +76,7 @@ function sculpture(parent, motion, draw) {
         float band=pow(max(0.,cos(n.y*9.+n.x*2.-.45*sin(clock))),10.);
         float rim=pow(1.-n.z,2.);
         vec3 tone=mix(vec3(.057,.019,.006),vec3(.96,.74,.38),pow(smoothstep(.02,1.,l),2.1));
-        vec3 lit=C*(tone+band*.23+rim*.55);
+        vec3 lit=C*(tone+band*.15+rim*.45);
         lit+=vec3(1.,.87,.52)*(1.25*pow(max(l,0.),62.)+.45*pow(max(0.,-n.x),8.))*C.r;
         gl_FragColor=vec4(lit,1.);
         #include <colorspace_fragment>
@@ -104,11 +105,12 @@ function dragon(group) {
       }
     }
     for(let i=-2;i<=2;i++) plume([[.05,-2.65,.26],[.72,-2.8+i*.085,.3],[1.13,-3.07+i*.13,.26],[1.75-.12*Math.abs(i),-2.88+i*.24,.24]],.092,i%2?amber:light);
-    for(const [x,y,z,dir] of [[-1.02,.43,.25,1],[-1.36,1.41,-.39,1],[.55,-.71,.64,-1],[-.72,-1.5,.04,1]]){
-      const pt=(a,b)=>[x+dir*a,y+b,z+.12];
-      sweep([pt(0,0),pt(.22,-.24),pt(.43,-.11),pt(.58,.16)],t=>.117-.06*t,gold);
-      oval(...pt(.58,.16),.106,.09,.07);
-      for(let j=-1;j<=1;j++)spike([pt(.57,.15),pt(.73+j*.07,.24-j*.08),pt(.75+j*.13,.15-j*.13)],.042);
+    for(const [x,y,z,dir] of [[-1.08,.24,.08,1],[-1.55,1.4,-.38,1],[.46,-.77,.52,-1],[-.84,-1.55,-.18,1]]){
+      const pt=(a,b)=>[x+dir*a,y+b,z+a*.48];
+      sweep([pt(-.09,-.04),pt(.12,-.09),pt(.34,.08),pt(.52,.31),pt(.67,.36)],t=>.14-.098*t,gold);
+      plume([pt(.15,-.09),pt(.35,-.01),pt(.51,.12),pt(.72,.16)],.048,amber);
+      oval(...pt(.64,.35),.102,.071,.062);
+      for(let j=-1;j<=1;j++)spike([pt(.64,.35),pt(.82+j*.058,.4-j*.09),pt(.84+j*.073,.32-j*.11)],.04);
     }
     // Antlers, flame-shaped mane, muzzle and paired whiskers.
     for(let side of [-1,1]){
@@ -117,8 +119,8 @@ function dragon(group) {
       spike([[.4,2.36,z],[.33,2.64,z],[.38,2.84,z]],.06);
       spike([[.16,2.46,z],[-.32,2.52,z],[-.68,2.79,z]],.06);
       for(let j=0;j<9;j++){
-        const y=1.01+j*.113;
-        plume([[.88,y,z],[.37,y-.2+j*.046,z+.08],[-.1,y-.07+j*.065,z+.13],[-.75+.26*sin(j),y-.34+j*.13,z]],.113,j%3===0?amber:gold);
+        const y=1.03+j*.106;
+        plume([[.88,y,z],[.37,y-.2+j*.046,z+.08],[-.1,y-.07+j*.065,z+.13],[-.76+.32*sin(j*.86),y-.41+j*.151,z]],.113,j%3===0?amber:gold);
       }
     }
     oval(.89,1.54,.03,.54,.43,.42,gold,-.34);
@@ -144,12 +146,16 @@ function phoenix(group){
   sculpture(group,2,(sweep,oval,plume,spike)=>{
     for(let i=-4;i<=4;i++){
       const d=i/4, z=-.04*i;
-      const x=-.65+d*1.37, y=-3.18+.65*d*d+.32*sin(i*1.46);
-      const path=[[.46,.05,z],[1.06+d*.57,-.61+.27*d,z],[.54+d*.89,-1.16+.14*d,z],[x+.18,-1.86+.13*cos(i),z],[x,y+.42,z],[x+.34,y+.16,z],[x+.82+.36*d,y+.54*d,z]];
-      sweep(path,t=>.122*Math.pow(sin(t*PI),.72),i%2===0?gold:amber,.5,54);
-      sweep(path.map(([a,b,c])=>[a,b,c+.057]),t=>.018*(1-t*t),light,.8,44);
-      oval(x+.105,y+.277,z+.055,.175,.08,.045,gold,-.74);
-      oval(x+.105,y+.277,z+.092,.107,.045,.033,jade,-.74);
+      const x=-.52+d*1.35, y=-2.93+.59*d*d+.24*sin(i*1.46);
+      const path=[[.35,.12,z],[1.01+d*.51,-.54+.25*d,z],[.58+d*.9,-1.1+.23*d,z],
+        [x+.35,y+.9,z],[x,y+.3,z],[x+.16+d*.18,y,z],[x+.64+d*.28,y-.23+.33*d,z],
+        [x+1.02+.26*sin(i),y-.12+.46*d+.16*cos(i),z]];
+      sweep(path,t=>.109*Math.pow(sin(t*PI),.72),i%2===0?gold:amber,.47,52);
+      sweep(path.map(([a,b,c])=>[a,b,c+.043]),t=>.013*(1-t*t),light,.8,42);
+      if(i%2===0){
+        oval(x+.16+d*.18,y,z+.048,.166,.081,.038,light,-.62+d*.22);
+        oval(x+.16+d*.18,y,z+.079,.11,.048,.026,jade,-.62+d*.22);
+      }
     }
     oval(.13,.4,0,.79,.422,.39,gold,-.66);
     oval(-.28,.56,.04,.42,.36,.34,gold,-.68);
@@ -166,7 +172,8 @@ function phoenix(group){
       plume([[-1.2,1.74,.03],[-.78,1.84+h*.48,0],[-.2-.126*i,1.76+h,0],tip],.048,i%2?gold:light);
       oval(...tip,.055,.089,.04);
     }
-    for(let j=0;j<7;j++) plume([[-.71+j*.04,1.34,.13],[-.66+j*.027,1.1,.14],[-.56+j*.042,.75,.25],[-.28+j*.07,.33,.34]],.065,j%2?gold:amber);
+    for(let j=0;j<7;j++) plume([[-.7+j*.04,1.24,.14],[-.65+j*.04,.98,.21],[-.55+j*.05,.66,.32],[-.21+j*.06,.28,.35]],.063,j%2?gold:light);
+    for(let j=0;j<8;j++) plume([[-.33,.65,.36],[-.24+j*.053,.4,.39],[-.04+j*.063,.24,.43],[.31+j*.066,.02+j*.04,.37]],.054,j%2?gold:light);
   });
   return [1,-1].map(side=>{
     const wing=sculpture(group,0,(sweep,oval,plume,spike)=>{
@@ -176,8 +183,8 @@ function phoenix(group){
           const u=i/(count-1), a=1.04-u*1.63, r=(3.08-1.5*u)*(1-row*.267);
           const endX=r*cos(a),endY=r*sin(a),z=.115*row+.012*i;
           const path=[[0,0,z],[endX*.38,endY*.25-.05,z+.06],[endX*.82,endY*.66,z+.13],[endX,endY,z]];
-          plume(path,.165-row*.027,(i+row)%3?gold:light,.48);
-          spike(path.map(([x,y,z])=>[x,y,z+.061]),.021,amber);
+          plume(path,.168-row*.027,side<0?amber:(i+row)%3?gold:light,.46);
+          if(side>0) sweep(path.map(([x,y,z])=>[x,y,z+.055]),u=>.015*sin(u*PI),amber,.6,12,5);
         }
       }
     });
@@ -187,7 +194,7 @@ function phoenix(group){
   });
 }
 
-export function mount(stage){
+export function mount(stage,reduced,progress,visible){
   const canvas=stage.querySelector('canvas');
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
   if(!gl) return;
@@ -197,7 +204,7 @@ export function mount(stage){
   scene.add(left,right);
   dragon(left);
   const wings=phoenix(right);
-  let span, s, y, center, progress=0, running=false, frame, last=0;
+  let span, s, y, center, frame, last=0;
   let mx=0,my=0,x=0,b=0;
   function resize(){
     const w=stage.clientWidth,h=stage.clientHeight;
@@ -208,39 +215,52 @@ export function mount(stage){
     camera.updateProjectionMatrix();
     span=10*w/h;
     const tall=w/h<=1;
-    s=tall?Math.min(h<700?.34:.407,span*.091):Math.min(1.02,span*.062);
+    s=tall?Math.min(h<700?.33:.38,span*.087):Math.min(1.02,span*.062);
     y=tall?(h<700?2.64:2.81):.29;
     center=tall?Math.min(span*.247,1.32):span*.313;
     left.scale.setScalar(s);
     right.scale.setScalar(s);
   }
   function draw(now){
-    if(!running) return;
     frame=requestAnimationFrame(draw);
-    if(now-last<31)return;
+    if(now-last < (progress>0 ? 15 : 30)) return;
     last=now;
     const t=now*.001;
-    x+=(mx-x)*.085; b+=(my-b)*.085;
+    x+=(mx-x)*.08; b+=(my-b)*.08;
     for(const [i,g] of [left,right].entries()){
       const side=i?1:-1;
-      g.position.set(side*(center+progress*span*.41)+x*.15,y+s*.085*sin(t*1.3+side)+progress*1.35+b*.1,progress*3.6);
+      g.position.set(side*(center+progress*span*.35)+x*.15,y+s*.085*sin(t*1.3+side)+progress*1.35+b*.1,progress*3.6);
       g.rotation.set(.06*sin(t)+b*.13,x*.18-side*(.14+.105*sin(.77*t)+progress*.56),side*(.04*cos(t)+progress*.32));
       for(const mesh of g.children)mesh.material.uniforms.clock.value=t;
     }
     wings[0].rotation.set(-.15+.44*sin(t*1.66),.22*cos(t*1.66),.12*sin(t*1.66));
-    wings[1].rotation.set(.2-.55*sin(t*1.66),.28,1.03+.16*sin(t*1.66+.7));
+    wings[1].rotation.set(.16-.49*sin(t*1.66),.28,.86+.13*sin(t*1.66+.7));
     renderer.render(scene,camera);
-    stage.classList.add('rendered');
+    if (!gl.isContextLost()) stage.classList.add('rendered');
   }
-  function start(){
-    running=!document.hidden&&stage.getBoundingClientRect().bottom>0&&progress<.99;
-    cancelAnimationFrame(frame);
-    if(running)frame=requestAnimationFrame(draw);
+  function sync(){
+    const active=visible && progress<.98 && !document.hidden && !reduced.matches && !gl.isContextLost();
+    stage.classList.toggle('paused',!active);
+    if (active) {
+      if (!frame) frame=requestAnimationFrame(draw);
+    } else {
+      cancelAnimationFrame(frame);
+      frame=0;
+      if (gl.isContextLost() || reduced.matches) stage.classList.remove('rendered');
+    }
   }
   stage.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5});
-  canvas.addEventListener('webglcontextlost',()=>stage.classList.remove('rendered'));
+  canvas.addEventListener('webglcontextlost',sync);
+  canvas.addEventListener('webglcontextrestored',sync);
   new ResizeObserver(resize).observe(stage);
-  document.addEventListener('visibilitychange',start);
-  resize(); start();
-  return p=>{progress=p;if(running!==(p<.99&&!document.hidden))start()};
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',sync);
+  resize();
+  sync();
+  return (p,onScreen=visible)=>{
+    const wasActive=progress<.98 && visible;
+    progress=p;
+    visible=onScreen;
+    if(wasActive!==(progress<.98 && visible)) sync();
+  };
 }
