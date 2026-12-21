@@ -10,8 +10,8 @@
   <link rel="icon" href="../v2/lotus.webp">
   <link rel="preload" as="font" href="../great.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="lantern.webp">
-  <link rel="stylesheet" href="story.css?v=film1">
-  <script type="module" src="story.js?v=film1"></script>
+  <link rel="stylesheet" href="story.css?v=longphung">
+  <script type="module" src="story.js?v=longphung"></script>
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true">
@@ -112,6 +112,7 @@
       </div>
       <img class="shore" src="../v2/lotus.webp" alt="">
       <div class="evening"></div>
+      <div class="shade"></div>
       <div class="together">
         <h2 id="lake-title">Chung một thuyền</h2>
         <p>Từ hai đứa mình, thành một gia đình.</p>
@@ -120,12 +121,25 @@
     </section>
     <section id="le" tabindex="-1" aria-labelledby="invitation">
       <div class="legends" aria-hidden="true">
-        <picture><source media="(max-aspect-ratio:1/1)" srcset="../v2/gilded-m.webp"><img loading="lazy" src="../v2/gilded.webp" alt=""></picture>
-        <canvas></canvas>
+        <div class="dragon">
+          <div class="crest">
+            <img src="long.webp" srcset="long-m.webp 320w, long.webp 496w" sizes="(max-width:600px) 39vw, 28vw" width="496" height="744" fetchpriority="low" alt="">
+            <svg class="whiskers" viewBox="0 0 1024 1536" fill="none" stroke="#ffdc90" stroke-linecap="round">
+              <path stroke-width="4" d="M868 355 C828 415 869 511 811 546 S747 538 770 522"/>
+              <path stroke-width="2" d="M854 374 C816 436 859 503 796 527"/>
+            </svg>
+          </div>
+        </div>
+        <div class="phoenix">
+          <div class="crest">
+            <img class="plumes" src="phung.webp" srcset="phung-m.webp 320w, phung.webp 496w" sizes="(max-width:600px) 39vw, 28vw" width="496" height="744" fetchpriority="low" alt="">
+            <img class="wing" src="phung.webp" srcset="phung-m.webp 320w, phung.webp 496w" sizes="(max-width:600px) 39vw, 28vw" width="496" height="744" fetchpriority="low" alt="">
+          </div>
+        </div>
       </div>
-      <img class="lotus" src="../v2/lotus.webp" alt="" loading="lazy">
+      <img class="lotus" src="../v2/lotus.webp" alt="" fetchpriority="low">
+      <div class="moon" aria-hidden="true"><svg class="seal"><use href="#double"/></svg></div>
       <div class="invite">
-        <svg class="seal" aria-hidden="true"><use href="#double"/></svg>
         <p class="kicker">Trân trọng kính mời</p>
         <p id="guest">Quý khách</p>
         <p>đến chung vui trong lễ đính hôn của</p>

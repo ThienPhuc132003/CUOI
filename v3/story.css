@@ -39,7 +39,7 @@ body.end .shortcut{visibility:hidden}
 .film #hen{mask-image:linear-gradient(110deg,transparent 34%,black 62%);mask-size:320% 100%;mask-position:100% 0}
 .courtyard,#anh,#le,#ho,.path{position:relative;isolation:isolate;overflow:hidden;min-height:100dvh;display:flex;align-items:center}
 .courtyard{background:#10271d;min-height:max(100dvh,580px)}
-.garden,.gate,.scene,.glow,.sun,.lake,.evening,.legends,.legends img,.legends canvas,#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.garden,.gate,.scene,.glow,.sun,.lake,.evening,.legends,#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .garden,.gate{object-fit:cover}
 .garden{object-position:70% 20%}
 .lantern{position:absolute;translate:-50%;transform-origin:50% -40%}
@@ -102,8 +102,17 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
 .rings canvas{width:100%;height:100%}
 .next{margin-top:2rem}
 #le{flex-direction:column;justify-content:center;background:linear-gradient(#042819b0,#001f18a6),url(../v2/night.webp) center/cover;padding:6rem 5% 2rem}
-.legends{z-index:-1}
-.rendered picture{visibility:hidden}
+.legends{z-index:-1;display:flex;align-items:center;justify-content:space-between;padding:0 3.4%}
+.dragon,.phoenix{position:relative;width:min(28vw,46svh,490px)}
+.crest{position:relative;perspective:900px}
+.crest img{width:100%;height:auto}
+.whiskers,.wing{position:absolute;inset:0;width:100%;transform-origin:84% 24%}
+.plumes{clip-path:polygon(0 0,55% 0,54% 17%,48% 23%,41% 30%,34% 34%,28% 37%,42% 44%,55% 46%,76% 42%,100% 39%,100% 100%,0 100%)}
+.wing{clip-path:polygon(55% 0,100% 0,100% 43%,76% 45%,43% 45%,25% 37%,33% 34%,41% 29%,48% 22%,54% 17%);transform-origin:32% 38%}
+.moon{--size:68px;position:relative;display:grid;place-items:center;width:var(--size);height:var(--size);flex:none;margin-bottom:1.55rem;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fffde3,#ffe8a3 55%,#c99349 88%);box-shadow:0 0 28px #ffc15f61,0 0 90px 30px #ffc15f22}
+.moon:before,.moon:after{content:"";position:absolute;inset:-7px;border:1px solid #ffdc918c;border-radius:50%}
+.moon:after{inset:-13px;border-color:#ffdc9138}
+.moon .seal{color:#805521;width:62%;height:55%;margin:0}
 .invite{width:min(560px,45%);font-size:15px}
 #guest,.venue{font:normal 1.8rem var(--serif);margin:.3em auto;overflow-wrap:anywhere}
 #invitation{font:normal min(3.52vw,60px)/1.14 var(--script);margin:.55em 0 .7em}
@@ -117,6 +126,7 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
 #ho{background:#122f20;justify-content:center;align-items:flex-end;min-height:max(100dvh,570px)}
 .lake{object-fit:cover;object-position:38% 46%;transform-origin:38% 42%}
 .evening{background:linear-gradient(transparent 46%,#071c18a6 68%,#061c17e6)}
+.shade{position:absolute;inset:0;background:#032720c9;opacity:0}
 .skiff{position:absolute;width:min(42vw,65svh);left:48%;top:56%;translate:-50% -81%;transform-origin:50% 81%}
 .film .skiff{translate:none}
 .boat,.boat img{position:relative;width:100%}
@@ -130,6 +140,19 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
 @keyframes bob{to{translate:0 1.3%;rotate:.7deg}}
 @keyframes shimmer{to{translate:1% 1%;opacity:.34}}
 @media(prefers-reduced-motion:no-preference){
+ .dragon .crest{animation:glide 5.2s ease-in-out infinite alternate}
+ .phoenix .crest{animation:glide 4.1s ease-in-out infinite alternate-reverse}
+ .whiskers{animation:drift 2.7s ease-in-out infinite alternate}
+ .wing{animation:lift 3.3s ease-in-out infinite alternate}
+ body:not(.end) .legends :is(.crest,.wing,.whiskers){animation-play-state:paused}
+ .end .crest:after{content:"";position:absolute;top:18%;left:76%;width:7%;aspect-ratio:1;background:radial-gradient(#fffce4,transparent 65%);opacity:0;animation:glint 6s ease-in-out infinite}
+ .end .phoenix .crest:after{top:52%;left:60%;animation-delay:-3s}
+ @keyframes glint{8%{opacity:.9}22%{opacity:0;transform:translate(70%,45%)}}
+ .end .moon:after{animation:halo 3s ease-out infinite}
+ @keyframes glide{to{transform:translate3d(0,-2.5%,0) rotate(1.7deg)}}
+ @keyframes drift{to{transform:rotate(-13deg)}}
+ @keyframes lift{to{transform:rotateX(17deg) rotateY(-11deg) rotate(-4deg)}}
+ @keyframes halo{to{transform:scale(1.28);opacity:0}}
  .boat{animation:bob 3s ease-in-out infinite alternate}
  .mirror{animation:shimmer 2.1s ease-in-out infinite alternate}
  .boat:after{animation:light 3s ease-in-out infinite}
@@ -191,13 +214,18 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
  .rings{width:168px;margin-bottom:.45rem}
  .vow p:not(.kicker){font-size:clamp(18px,4.7vw,24px)}
  .next{margin-top:1rem;font-size:10px}
- #le{padding-top:clamp(252px,38svh,425px)}
- .legends{height:clamp(660px,100svh,1120px);width:min(100%,650px);margin:0 auto;top:0}
+ #le{--stage:min(58vw,319px);padding-top:calc(var(--stage) + 102px)}
+ .legends{height:var(--stage);width:min(100%,550px);margin:0 auto;top:90px;padding:0 2%}
+ .dragon,.phoenix{width:41%}
+ .moon{--size:min(11vw,66px);position:absolute;top:calc(90px + var(--stage)*.23);margin:0}
+ .moon:before{inset:-4px}
+ .moon:after{inset:-8px}
  .invite{width:100%;font-size:14px}
- .invite .seal{display:none}
  #invitation{font-size:min(9.2vw,54px)}
 }
 @media(max-height:540px) and (orientation:landscape){
+ nav{display:none}
+ .legends{height:100dvh;min-height:360px}
  .courtyard{min-height:max(100dvh,500px)}
  .memory{padding:5rem 6% 2rem 0}
  .memory h2{font-size:36px}

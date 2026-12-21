@@ -1,5 +1,4 @@
 import {gsap,ScrollTrigger} from '../v2/vendor.js';
-import {mount} from '../v2/long-phung.js';
 import {bands,petals} from './objects.js';
 
 const $=s=>document.querySelector(s);
@@ -29,7 +28,7 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 const panels=[...document.querySelectorAll('.screen section')];
 const links=[...document.querySelectorAll('nav a')];
-let stops, pendingFocus, drawBands, fly;
+let stops, pendingFocus, drawBands;
 for(const event of ['wheel','touchstart','keydown']){
   window.addEventListener(event,()=>pendingFocus=null,{passive:true});
 }
@@ -77,11 +76,12 @@ media.add('(prefers-reduced-motion: no-preference)',()=>{
   const portrait=matchMedia('(max-aspect-ratio:1/1),(max-width:720px)').matches;
   const extra=panels.map(p=>Math.max(0,p.offsetHeight-innerHeight)/unit);
   const coffee=1.32+extra[0], gate=coffee+1.55+extra[1];
-  const lake=gate+1.52+extra[2], end=lake+1.45+extra[3];
-  const times=[0,coffee,gate,lake,end];
+  const lake=gate+1.52+extra[2], dusk=lake+1.45+extra[3], end=dusk+.92;
+  const times=[0,coffee,gate,lake,dusk];
   stops=Object.fromEntries(panels.map((panel,i)=>[panel.id,times[i]*unit]));
+  stops.le=end*unit;
   document.querySelector('main').style.setProperty('--travel',end*unit+'px');
-  const state={ring:0,approach:.55};
+  const state={ring:0};
   let active=-1, lastRing=-1;
   function sync(){
     const t=film.time();
@@ -97,13 +97,11 @@ media.add('(prefers-reduced-motion: no-preference)',()=>{
       pendingFocus.focus({preventScroll:true});
       pendingFocus=null;
     }
-    if(t>=gate-1.2 && t<=lake && state.ring!==lastRing){
+    if(t>=gate-1.2 && t<=lake && scrollY<lake*unit && state.ring!==lastRing){
       if(!drawBands) drawBands=bands($('.rings canvas'));
       drawBands?.(state.ring);
       lastRing=state.ring;
     }
-    if(t>end-1.25 && !fly) fly=mount($('.legends'),reduced,state.approach,false);
-    fly?.(state.approach,t>end-.95);
   }
 
   const film=gsap.timeline({paused:true,defaults:{ease:'none'}});
@@ -148,15 +146,27 @@ media.add('(prefers-reduced-motion: no-preference)',()=>{
     .to('.gate',{scale:portrait?1.85:2.85,xPercent:portrait?-5:18,duration:.99,ease:'power1.in'},lake-1.29)
     .to('.arch',{xPercent:80,yPercent:-130,duration:.76},lake-1.31)
     .to('.flare',{opacity:.43,duration:.34,repeat:1,yoyo:true,ease:'sine.inOut'},lake-.92)
-    .fromTo('.lake',{scale:1.05},{scale:1.27,xPercent:4,duration:end-lake+.66},lake-.91)
-    .fromTo('.skiff',{xPercent:-86,yPercent:-81,scale:.68},{xPercent:-12,scale:1.16,duration:end-lake+.65},lake-.9)
-    .fromTo('.shore',{xPercent:62,yPercent:30},{xPercent:-18,yPercent:-24,scale:1.4,duration:end-lake+.55},lake-.81)
+    .fromTo('.lake',{scale:1.05},{scale:1.27,xPercent:4,duration:dusk-lake+.66},lake-.91)
+    .fromTo('.skiff',{xPercent:-86,yPercent:-81,scale:.68},{xPercent:-12,scale:1.16,duration:dusk-lake+.65},lake-.9)
+    .fromTo('.shore',{xPercent:62,yPercent:30},{xPercent:-18,yPercent:-24,scale:1.4,duration:dusk-lake+.55},lake-.81)
     .from('.together',{opacity:0,y:55,duration:.45},lake-.5)
-    .to('.together',{opacity:0,y:-55,duration:.4},end-1.18)
-    .to('.evening',{backgroundColor:'#032720c9',duration:.62},end-1.07)
-    .to(state,{approach:0,duration:.8,ease:'power2.out'},end-.83)
-    .from('.lotus',{yPercent:85,rotation:-18,duration:.88},end-.88)
-    .from('.invite',{opacity:0,y:65,duration:.57},end-.57);
+    .to('.together',{opacity:0,y:-55,duration:.4},dusk-1.18)
+    .to('.shade',{opacity:1,duration:.62},dusk-1.07);
+
+  // The pair meet in moonlight and bank outwards to frame the invitation.
+  const rise=innerHeight*(portrait ? .21 : .2);
+  film.fromTo('.moon',{opacity:0,y:rise*1.36,scale:.45},
+      {opacity:1,y:rise,scale:portrait?1.28:1.6,duration:.65,ease:'power2.out'},dusk-.77)
+    .to('.moon',{y:0,scale:1,duration:.84,ease:'sine.inOut'},dusk+.08)
+    .from('.lotus',{yPercent:85,rotation:-18,duration:1.2},end-1.2)
+    .from('.invite',{opacity:0,y:portrait ? rise*.83 : 48,duration:.49,ease:'sine.inOut'},end-.49);
+  for(const [i,creature] of ['.dragon','.phoenix'].entries()){
+    const side=i?1:-1;
+    film.fromTo(creature,{xPercent:side*114,y:rise*(i?-.5:1.7),scale:.56,rotation:side*24},
+      {xPercent:portrait?0:-side*39,y:portrait?rise:rise*.36,scale:portrait?1:1.06,
+       rotation:side*4,duration:.83,ease:'power2.out'},dusk-.75+i*.06)
+      .to(creature,{xPercent:0,y:0,scale:1,rotation:0,duration:.76,ease:'sine.inOut'},dusk+.16);
+  }
   if(portrait){
     film.from('.album',{scale:1.7,duration:.58},coffee-.95)
       .to('.album',{scale:1.55,duration:.7},gate-1.12)
@@ -169,7 +179,6 @@ media.add('(prefers-reduced-motion: no-preference)',()=>{
   return ()=>{
     stops=pendingFocus=null;
     panels.forEach(panel=>panel.inert=false);
-    fly?.(0,false);
     document.body.classList.remove('film','end');
     screen.parentNode.style.removeProperty('--travel');
   };
