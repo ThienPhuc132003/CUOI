@@ -10,8 +10,9 @@
   <link rel="icon" href="../v2/lotus.webp">
   <link rel="preload" as="font" href="../great.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="lantern.webp">
-  <link rel="stylesheet" href="story.css?v=longphung">
-  <script type="module" src="story.js?v=longphung"></script>
+  <link rel="modulepreload" href="gsap.js">
+  <link rel="stylesheet" href="story.css?v=mobile1">
+  <script type="module" src="story.js?v=mobile1"></script>
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true">
@@ -97,7 +98,7 @@
           <div class="glow"></div>
         </div>
         <div class="vow">
-          <div class="rings" aria-hidden="true"><canvas></canvas></div>
+          <div class="rings" aria-hidden="true"></div>
           <p class="kicker">Lời hẹn</p>
           <h2 id="promise">Chung một đời</h2>
           <p>Từ nay, mỗi sớm mai thức dậy,<br>mình pha cà phê cho hai người nhé.</p>
@@ -148,7 +149,7 @@
         <time datetime="2027-01-02">02 <i>·</i> 01 <i>·</i> 2027</time>
         <p class="venue">Tư gia nhà gái</p>
         <p>Giờ và địa chỉ sẽ được thông báo sau.</p>
-        <a class="save" href="le-dinh-hon.ics" download>
+        <a class="save" href="le-dinh-hon.ics" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-9 2v7m-3.5-3.5h7"/></svg>
           Lưu ngày vào lịch
         </a>
@@ -159,6 +160,15 @@
     <div class="flare" aria-hidden="true"></div>
     </div>
   </main>
-  <canvas id="petals" aria-hidden="true"></canvas>
+  <dialog id="calendar" aria-labelledby="calendar-title" closedby="any">
+    <form method="dialog"><button aria-label="Đóng">×</button></form>
+    <h2 id="calendar-title">Lưu ngày vào lịch</h2>
+    <p>Thứ Bảy · 02/01/2027 · Cả ngày</p>
+    <a id="google" rel="noreferrer">Google Calendar <span>Android</span></a>
+    <a type="text/calendar" href="le-dinh-hon.ics">Lịch Apple <span>iPhone · iPad</span></a>
+    <p>Nếu lịch chưa mở, hãy thử mở thiệp bằng Safari hoặc Chrome.</p>
+    <a href="le-dinh-hon.ics" download>Tải tệp lịch (.ics)</a>
+  </dialog>
+  <div id="petals" aria-hidden="true"></div>
 </body>
 </html>

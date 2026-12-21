@@ -67,7 +67,13 @@ i{color:var(--gold);font-style:normal}
 .scroll,.next,.top{font-size:11px;letter-spacing:.18em;display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;color:var(--cream)}
 .scroll{bottom:4%;flex-direction:column}
 .scroll svg,.next svg,.top svg{width:18px;height:32px;color:var(--gold)}
-#petals{position:fixed;z-index:2;opacity:.58;transition:opacity .4s}
+#petals{position:fixed;z-index:2;height:124%;overflow:hidden;opacity:.58;transition:opacity .4s}
+#petals i{position:absolute;top:-2%;aspect-ratio:.68;border-radius:80% 20% 70% 40%;background:linear-gradient(130deg,#fff9db,#efb45288);animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(-3vw,0,0) rotate(0) rotateY(0)}
+  50%{transform:translate3d(3vw,64lvh,0) rotate(230deg) rotateY(530deg)}
+  100%{transform:translate3d(-3vw,128lvh,0) rotate(470deg) rotateY(1070deg)}
+}
 .end #petals{opacity:.18}
 #anh{background:#241b0e;justify-content:flex-end}
 .album{position:absolute;inset:0;z-index:-1;display:flex;align-items:center}
@@ -99,7 +105,7 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
 .vow{width:52%;padding:3rem 3%}
 #promise{font-size:min(6.3vw,104px);margin:.28em auto}
 .rings{width:clamp(220px,22vw,310px);max-width:100%;aspect-ratio:2;margin:0 auto 18px}
-.rings canvas{width:100%;height:100%}
+.film .rings{background:url(rings.webp) 0 0/800% 600% no-repeat}
 .next{margin-top:2rem}
 #le{flex-direction:column;justify-content:center;background:linear-gradient(#042819b0,#001f18a6),url(../v2/night.webp) center/cover;padding:6rem 5% 2rem}
 .legends{z-index:-1;display:flex;align-items:center;justify-content:space-between;padding:0 3.4%}
@@ -120,6 +126,15 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
 #le time{font-size:clamp(32px,4vw,58px)}
 .save{margin:1.6rem auto 1rem}
 .save:hover{background:var(--gold)}
+html:has(#calendar[open]){overflow:hidden}
+#calendar{width:min(92%,390px);padding:46px 22px 12px;color:var(--green);background:var(--cream);border:1px solid var(--gold);border-radius:20px;font-size:14px}
+#calendar::backdrop{background:#00170edb}
+#calendar button{position:absolute;top:3px;right:3px;font:28px var(--serif);background:none;outline-offset:-6px}
+#calendar h2{font-size:clamp(28px,8vw,36px);margin:0 0 8px}
+#calendar a{display:flex;align-items:center;justify-content:center;min-height:46px;text-decoration:underline}
+#calendar a:not([download]){background:var(--green);color:var(--cream);justify-content:space-between;text-decoration:none;padding:0 16px;border-radius:24px;margin-top:12px;min-height:52px}
+#calendar span{color:var(--gold);font-size:12px}
+#calendar p:last-of-type{margin:18px auto 0;font-size:13px;text-wrap:balance}
 #clock{font-size:13px;letter-spacing:.05em}
 .top{margin-top:2rem}
 .top svg{rotate:180deg;height:23px}
@@ -162,9 +177,15 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
  .steam:before,.steam:after{animation:steam 4s ease-in-out infinite}
  @keyframes steam{0%{opacity:0;transform:translate(0,30%)}45%{opacity:.7}100%{opacity:0;transform:translate(35%,-20%) rotate(15deg)}}
  .scroll svg{animation:down 1.7s infinite ease-in-out}
+ .film [inert] :is(.boat,.mirror,.scroll svg),.film [inert] :is(.lantern,.boat,.steam):after,.film [inert] .steam:before{animation-play-state:paused}
  @keyframes down{50%{translate:0 6px}}
 }
 @media(max-aspect-ratio:1/1),(max-width:720px){
+ .film #hen{mask-image:none}
+ .radiance,.lantern:after,.reflection{mix-blend-mode:normal}
+ .far,.bloom,.frame,.steam:before,.steam:after{filter:none}
+ .far{opacity:.78}
+ .rays{inset:0;background:linear-gradient(125deg,#ffde9333,transparent 17%,#ffde9326 23%,transparent 32%);mask-image:none;mix-blend-mode:normal}
  header{gap:8px}
  .shortcut{padding:0 14px;font-size:13px}
  .monogram{font-size:2rem}
@@ -197,7 +218,7 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
  .memory{width:100%;padding:0 7% 5svh;text-align:center;background:linear-gradient(transparent,#251a0d 33%)}
  .memory h2{font-size:clamp(35px,5.1svh,58px);line-height:1.08;margin:.28em 0 .34em}
  .memory p:not(.kicker){font-size:clamp(18px,2.4svh,25px);line-height:1.32;text-wrap:balance}
- .sprig{width:58%;right:-28%;top:32%;filter:blur(1px)}
+ .sprig{width:58%;right:-28%;top:32%}
  .skiff{width:min(78vw,54svh);left:50%;top:54%}
  .shore{width:72%;bottom:-6%;right:-24%}
  .together{padding-bottom:8svh}
@@ -206,7 +227,7 @@ em,#promise{font:normal 1.25em/1.25 var(--script)}
  .together .next{font-size:11px}
  .scene{height:63%}
  .path{min-height:max(100dvh,675px);align-items:flex-end}
- .gate{object-position:13% 50%;transform-origin:42% 60%;mask-image:linear-gradient(black 68%,transparent 100%)}
+ .gate{object-position:13% 50%;transform-origin:42% 60%}
  .scene{mask-image:linear-gradient(black 78%,transparent)}
  .glow{background:linear-gradient(#061b1666,transparent 20%,transparent 73%,#102213)}
  .vow{width:100%;padding:0 4% 5svh;background:linear-gradient(transparent,#102213 27%)}
