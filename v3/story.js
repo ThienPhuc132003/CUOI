@@ -15,7 +15,21 @@ if(calendar.showModal){
     location:$('.venue').textContent,
     details:$('.venue + p').textContent+'\nhttps://thienphuc132003.github.io/CUOI/v3/'
   });
-  $('#google').href='https://calendar.google.com/calendar/render?'+event;
+  const google=$('#google'), apple=$('#calendar [type="text/calendar"]');
+  const hint=$('#calendar p:last-of-type');
+  const template='//calendar.google.com/calendar/render?'+event;
+  if(/Android/i.test(navigator.userAgent)){
+    google.href='intent:'+template+'#Intent;scheme=https;package=com.google.android.calendar;'+
+      'S.browser_fallback_url='+encodeURIComponent(apple.href)+';end';
+    $('#google span').textContent='Mở app';
+    apple.remove();
+    hint.textContent='Nếu ứng dụng chưa mở, hãy mở thiệp bằng Chrome hoặc tải tệp bên dưới rồi mở bằng Lịch.';
+  }else if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
+    google.remove();
+    hint.textContent='Mở bằng Safari, chọn Lịch Apple rồi nhấn Thêm để lưu ngày lễ.';
+  }else{
+    google.href='https:'+template;
+  }
   $('.save').onclick=e=>{
     e.preventDefault();
     calendar.showModal();
