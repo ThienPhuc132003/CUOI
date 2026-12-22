@@ -9,6 +9,8 @@ $('#clock').textContent=days>0 ? 'Còn '+days+' ngày đến lễ đính hôn' :
 
 const calendar=$('#calendar'), save=$('.save'), google=$('#google');
 const apple=$('#calendar [type="text/calendar"]'), hint=$('#calendar p:last-of-type');
+const embedded=/; wv\)|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+let showOptions=true;
 google.href=save.href;
 if(/Android/i.test(navigator.userAgent)){
   apple.remove();
@@ -16,24 +18,45 @@ if(/Android/i.test(navigator.userAgent)){
   // Signed-out Calendar links can lose the event on the product landing page.
   google.href='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(save.href);
   google.innerHTML='Lịch Google <span>Chọn tài khoản</span>';
-  if(/; wv\)|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)){
-    hint.textContent='Chọn tài khoản rồi nhấn Lưu. Nếu không đăng nhập được, hãy mở thiệp bằng Chrome.';
+  if(embedded){
+    hint.textContent='Để thử mở lịch trên máy, hãy mở thiệp bằng Chrome hoặc Samsung Internet.';
   }else{
-    hint.textContent='Nếu ứng dụng chưa mở, chọn tài khoản Google dùng trên máy rồi nhấn Lưu.';
+    hint.textContent='Nếu lịch chưa mở, hãy lưu qua Google. Để xem trong Lịch Samsung, bật đồng bộ với cùng tài khoản.';
     const app=google.cloneNode(true);
     app.removeAttribute('id');
-    app.querySelector('span').textContent='Mở ứng dụng';
+    app.querySelector('span').textContent='Ứng dụng hoặc web';
     app.href='intent://calendar.google.com/calendar/render'+save.search+
       '#Intent;scheme=https;package=com.google.android.calendar;'+
       'S.browser_fallback_url='+encodeURIComponent(google.href)+';end';
     google.before(app);
+
+    // Let Android resolve an event editor without targeting a specific package.
+    const event=new URL(save.href).searchParams;
+    const start=Date.parse($('#le time').dateTime);
+    save.href='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;'+
+      'B.allDay=true;l.beginTime='+start+';l.endTime='+(start+86400000)+
+      ';S.title='+encodeURIComponent(event.get('text'))+
+      ';S.eventLocation='+encodeURIComponent(event.get('location'))+
+      ';S.description='+encodeURIComponent(event.get('details'))+';end';
+    showOptions=false;
+    let fallback;
+    const cancelFallback=()=>clearTimeout(fallback);
+    document.addEventListener('visibilitychange',cancelFallback);
+    window.addEventListener('pagehide',cancelFallback);
+    save.onclick=()=>{
+      cancelFallback();
+      fallback=setTimeout(()=>{
+        if(!document.hidden && document.hasFocus() && !calendar.open) calendar.showModal?.();
+      },1400);
+    };
   }
 }else if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
   google.remove();
   save.href=apple.href;
+  showOptions=embedded;
   hint.textContent='Mở bằng Safari, chọn Lịch Apple rồi nhấn Thêm để lưu ngày lễ.';
 }
-if(calendar.showModal){
+if(showOptions && calendar.showModal){
   save.setAttribute('aria-haspopup','dialog');
   save.onclick=e=>{
     e.preventDefault();
