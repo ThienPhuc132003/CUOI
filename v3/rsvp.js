@@ -1,4 +1,4 @@
-const endpoint='';
+const endpoint='https://script.google.com/macros/s/AKfycbwUtQ7kLQ6AZJtR9hl8MUh8bqC6bD19uGl4-BuHfWFVA9UskHCcEdOM9OhiX-laz2T0/exec';
 const preview=new URLSearchParams(location.search).get('rsvp')==='preview';
 const dialog=document.querySelector('#rsvp');
 const form=dialog.querySelector('form');
