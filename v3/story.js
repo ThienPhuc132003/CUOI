@@ -7,30 +7,35 @@ const days=Math.ceil((Date.parse('2027-01-02T00:00:00+07:00')-Date.now())/864000
 $('#clock').textContent=days>0 ? 'Còn '+days+' ngày đến lễ đính hôn' :
   days===0 ? 'Hôm nay là ngày vui của chúng mình!' : 'Cảm ơn bạn đã cùng chúng mình đón ngày vui.';
 
-const calendar=$('#calendar');
-if(calendar.showModal){
-  const event=new URLSearchParams({
-    action:'TEMPLATE',dates:'20270102/20270103',
-    text:'Lễ đính hôn Đông Nhi & Thiên Phúc',
-    location:$('.venue').textContent,
-    details:$('.venue + p').textContent+'\nhttps://thienphuc132003.github.io/CUOI/v3/'
-  });
-  const google=$('#google'), apple=$('#calendar [type="text/calendar"]');
-  const hint=$('#calendar p:last-of-type');
-  const template='//calendar.google.com/calendar/render?'+event;
-  if(/Android/i.test(navigator.userAgent)){
-    google.href='intent:'+template+'#Intent;scheme=https;package=com.google.android.calendar;'+
-      'S.browser_fallback_url='+encodeURIComponent(apple.href)+';end';
-    $('#google span').textContent='Mở app';
-    apple.remove();
-    hint.textContent='Nếu ứng dụng chưa mở, hãy mở thiệp bằng Chrome hoặc tải tệp bên dưới rồi mở bằng Lịch.';
-  }else if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
-    google.remove();
-    hint.textContent='Mở bằng Safari, chọn Lịch Apple rồi nhấn Thêm để lưu ngày lễ.';
+const calendar=$('#calendar'), save=$('.save'), google=$('#google');
+const apple=$('#calendar [type="text/calendar"]'), hint=$('#calendar p:last-of-type');
+google.href=save.href;
+if(/Android/i.test(navigator.userAgent)){
+  apple.remove();
+  $('#calendar [download]').remove();
+  // Signed-out Calendar links can lose the event on the product landing page.
+  google.href='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(save.href);
+  google.innerHTML='Lịch Google <span>Chọn tài khoản</span>';
+  if(/; wv\)|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)){
+    hint.textContent='Chọn tài khoản rồi nhấn Lưu. Nếu không đăng nhập được, hãy mở thiệp bằng Chrome.';
   }else{
-    google.href='https:'+template;
+    hint.textContent='Nếu ứng dụng chưa mở, chọn tài khoản Google dùng trên máy rồi nhấn Lưu.';
+    const app=google.cloneNode(true);
+    app.removeAttribute('id');
+    app.querySelector('span').textContent='Mở ứng dụng';
+    app.href='intent://calendar.google.com/calendar/render'+save.search+
+      '#Intent;scheme=https;package=com.google.android.calendar;'+
+      'S.browser_fallback_url='+encodeURIComponent(google.href)+';end';
+    google.before(app);
   }
-  $('.save').onclick=e=>{
+}else if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
+  google.remove();
+  save.href=apple.href;
+  hint.textContent='Mở bằng Safari, chọn Lịch Apple rồi nhấn Thêm để lưu ngày lễ.';
+}
+if(calendar.showModal){
+  save.setAttribute('aria-haspopup','dialog');
+  save.onclick=e=>{
     e.preventDefault();
     calendar.showModal();
   };
