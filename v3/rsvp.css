@@ -1,0 +1,29 @@
+#respond[hidden],#rsvp [hidden]{display:none}
+#respond{display:flex;width:auto;min-width:226px;background:var(--gold);color:var(--green);border:0;margin:1.45rem auto .1rem;padding:0 22px}
+#respond:hover{background:var(--cream)}
+#respond:not([hidden])+.save{margin:.2rem auto .5rem;background:transparent;color:var(--cream);border:0;text-decoration:underline;text-underline-offset:4px}
+html:has(#rsvp[open]){overflow:hidden}
+#rsvp{width:min(94%,430px);max-height:92dvh;padding:30px clamp(16px,5vw,32px) 24px;border:1px solid var(--gold);border-radius:22px;background:var(--cream);color:var(--green);font-size:14px;overscroll-behavior:contain}
+#rsvp::backdrop{background:#00170edb}
+#rsvp .date{font-size:11px;letter-spacing:.21em}
+#rsvp h2{font:normal 46px/1.3 var(--script);margin:8px 0}
+#rsvp button{width:100%;background:var(--green);color:var(--cream)}
+#rsvp .close{position:absolute;right:3px;top:3px;width:46px;font:28px var(--serif);background:none;color:inherit;outline-offset:-6px}
+#rsvp fieldset{border:0;padding:0;margin:0;min-width:0}
+#rsvp legend{line-height:1.5;text-wrap:balance;width:100%}
+#rsvp label{display:block;text-align:left;margin-top:12px}
+#rsvp :where(input:not([type=radio]),select){display:block;width:100%;margin-top:4px;background:#fffdf5;color:inherit;font:16px BeVN,sans-serif;border:1px solid #8a9478;border-radius:10px;padding:10px 12px;min-height:46px}
+#rsvp .answers{display:flex;gap:8px}
+#rsvp .answers label{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;border-radius:12px;padding:10px 4px;min-height:48px;border:1px solid #8a9478;cursor:pointer;font-size:clamp(12px,3.6vw,14px)}
+#rsvp input[type=radio]{accent-color:var(--green);margin:0}
+#rsvp .answers label:has(:checked){background:#dfebd4;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+#rsvp :is(.privacy,#demo){margin:14px 0;font-size:13px;line-height:1.5;text-wrap:pretty}
+#rsvp #demo{background:#f4dfa8;border-radius:8px;padding:6px}
+#rsvp fieldset:disabled{opacity:.65}
+#response:not(:empty){margin:16px 0;white-space:pre-line;outline:none;text-wrap:pretty}
+@media(max-height:760px){
+  #rsvp{padding-block:18px}
+  #rsvp h2{font-size:38px;margin:3px 0}
+  #rsvp label{margin-top:7px}
+  #rsvp :is(.privacy,#demo){margin:8px 0}
+}
